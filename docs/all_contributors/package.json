@@ -1,0 +1,14 @@
+{
+  "name": "eidossrcore-contributors",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/TAO-MINGYU/EidosSRCore.jl.git",
+  "private": true,
+  "contributors": ["Miles Cranmer"],
+  "maintainers": ["Mingyu Tao <mingyutao020410@gmail.com>"],
+  "description": "Contributor tooling adapted from SymbolicRegression.jl for EidosSRCore.",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "all-contributors-cli": "6.25.1"
+  }
+}
