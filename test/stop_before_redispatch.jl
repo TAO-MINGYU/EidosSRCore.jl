@@ -61,7 +61,7 @@ if get(ENV, "EIDOSSR_STOP_PARALLEL_TESTS", "0") == "1"
 @testset "Stop-before-redispatch preserves concurrent cleanup" begin
     SR = EidosSRCore.SymbolicRegression
     X = reshape(collect(range(-1., 1.; length=12)), 1, :)
-    y = vec(X).^2 .+ .3
+    y = sin.(7 .* vec(X))
     for mode in (:multithreading, :multiprocessing)
         before = copy(Distributed.workers())
         options = SR.Options(;

@@ -14,11 +14,11 @@
 
 ## Installation
 
-Install the tagged [EidosSRCore.jl 0.1.0 release](https://github.com/TAO-MINGYU/EidosSRCore.jl/releases/tag/0.1.0) with Julia 1.10 or later.
+Install EidosSRCore 0.1.1 from the test branch with Julia 1.10 or later.
 
 ```julia
 using Pkg
-Pkg.add(url="https://github.com/TAO-MINGYU/EidosSRCore.jl", rev="0.1.0")
+Pkg.add(url="https://github.com/TAO-MINGYU/EidosSRCore.jl", rev="test-0.1.1")
 using EidosSRCore
 ```
 

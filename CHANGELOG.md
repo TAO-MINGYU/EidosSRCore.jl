@@ -1,5 +1,9 @@
 # EidosSRCore changelog
 
+## 0.1.1
+
+Let the search coordinator wait for results when all threaded populations are busy, so both workers can run on two threads.
+
 ## 0.1.0
 
 Introduce the `EidosSRCore` Julia package and UUID, with the search engine available at `EidosSRCore.SymbolicRegression`.

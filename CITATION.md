@@ -11,7 +11,7 @@ When citing EidosSRCore itself, identify the software version and repository:
     title = {EidosSRCore: search core for EidosSR},
     author = {Tao, Mingyu},
     year = {2026},
-    version = {0.1.0},
+    version = {0.1.1},
     url = {https://github.com/TAO-MINGYU/EidosSRCore.jl},
 }
 ```

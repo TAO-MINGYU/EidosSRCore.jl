@@ -1722,6 +1722,24 @@ function _publish_completed_serial_frontier!(
     return nothing
 end
 
+function _watch_population(channel, worker, wakeup)
+    return @filtered_async try
+        put!(channel, fetch(worker))
+    finally
+        isnothing(wakeup) || notify(wakeup)
+    end
+end
+
+function _wait_for_population(wakeup)
+    timer = Timer(_ -> notify(wakeup), 0.01)
+    try
+        wait(wakeup)
+    finally
+        close(timer)
+    end
+    return nothing
+end
+
 function _main_search_loop!(
     state::AbstractSearchState{T,L,N},
     datasets,
@@ -1749,11 +1767,13 @@ function _main_search_loop!(
     num_evals_since_last = sum(sum, state.num_evals) - num_evals_last  # i.e., start at 0
     print_every_n_seconds = 5
     equation_speed = Float32[]
+    wakeup = ropt.parallelism === :multithreading ? Base.Event(true) : nothing
+    idle_slots = 0
 
     if ropt.parallelism in (:multiprocessing, :multithreading)
         for j in 1:nout, i in 1:(options.populations)
             # Start listening for each population to finish:
-            t = @filtered_async put!(state.channels[j][i], fetch(state.worker_output[j][i]))
+            t = _watch_population(state.channels[j][i], state.worker_output[j][i], wakeup)
             push!(state.tasks[j], t)
         end
     end
@@ -1922,7 +1942,15 @@ function _main_search_loop!(
                 logging_callback!(ropt.logger; state, datasets, ropt, options)
             end
         end
-        yield()
+        if !isnothing(wakeup)
+            idle_slots = population_ready ? 0 : idle_slots + 1
+        end
+        if idle_slots == length(state.task_order)
+            _wait_for_population(wakeup)
+            idle_slots = 0
+        else
+            yield()
+        end
 
         ################################################################
         ## Search statistics
@@ -2029,8 +2057,8 @@ function _main_search_loop!(
                     state, state.worker_output[j][i], j, dataset, options, ropt
                 )
             elseif ropt.parallelism in (:multiprocessing, :multithreading)
-                state.tasks[j][i] = @filtered_async put!(
-                    state.channels[j][i], fetch(state.worker_output[j][i])
+                state.tasks[j][i] = _watch_population(
+                    state.channels[j][i], state.worker_output[j][i], wakeup
                 )
             end
         end

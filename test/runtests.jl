@@ -76,7 +76,7 @@ include("warm_start_wrappers.jl")
 include("search_progression.jl")
 include("accepted_mutation_archive.jl")
 include("serial_frontier_publication.jl")
-if get(ENV, "EIDOSSR_PROGRESS_PARALLEL_TESTS", "0") == "1"
+if get(ENV, "EIDOSSR_PROGRESS_PARALLEL_TESTS", Threads.nthreads() >= 2 ? "1" : "0") == "1"
     include("search_progression_parallel.jl")
 end
 
