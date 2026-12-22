@@ -1,5 +1,9 @@
 # EidosSRCore changelog
 
+## 0.1.2
+
+Align the package version, installation instructions and citation with EidosSR 0.1.2. The Julia search code is unchanged from 0.1.1.
+
 ## 0.1.1
 
 Assign distinct population slots to available Julia worker threads and schedule excess slots dynamically. Let the coordinator wait when all populations are busy.

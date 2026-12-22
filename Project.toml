@@ -2,7 +2,7 @@
 name = "EidosSRCore"
 uuid = "8318a2e9-4d1c-4707-8f39-c8f8a823028f"
 authors = ["Mingyu Tao <mingyutao020410@gmail.com>"]
-version = "0.1.1"
+version = "0.1.2"
 
 [deps]
 SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
