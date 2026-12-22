@@ -128,3 +128,18 @@ end
     end
     @test hook[] === previous_hook
 end
+
+@testset "Population placement after a serial search" begin
+    progression_probe(niterations=1)
+    for _ in 1:3
+        probe = progression_probe(niterations=8, parallelism=:multithreading)
+        events = filter(e -> e.stream == 1, probe.events)
+        @test length(events) == 16
+        @test all(e -> Threads.threadpool(e.thread) === :default, events)
+        @test length(unique(e.thread for e in events)) == 2
+        for i in 1:2
+            @test length(unique(e.thread for e in events if e.population == i)) == 1
+        end
+        @test sum(sum, probe.result.statistics.dispatches.received) == 16
+    end
+end

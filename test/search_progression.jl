@@ -25,7 +25,8 @@ function RNGProbeSR._search_rng(options::RNGProbeOptions,output::Integer,
     rng = RNGProbeSR._search_rng(options.base,output,population,iteration,stream)
     lock(options.event_lock) do
         push!(options.events,(;output=Int(output),population=Int(population),
-            iteration=Int(iteration),stream=Int(stream),fingerprint=rand(copy(rng),UInt64)))
+            iteration=Int(iteration),stream=Int(stream),thread=Threads.threadid(),
+            fingerprint=rand(copy(rng),UInt64)))
     end
     return rng
 end

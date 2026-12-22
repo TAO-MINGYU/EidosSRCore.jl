@@ -281,7 +281,9 @@ end
 function assign_next_worker!(
     worker_assignment::WorkerAssignments; pop, out, parallelism, procs
 )::Int
-    if parallelism == :multiprocessing
+    if parallelism === :multithreading
+        return get!(worker_assignment, (out, pop), length(worker_assignment) + 1)
+    elseif parallelism == :multiprocessing
         worker_idx = next_worker(worker_assignment, procs)
         worker_assignment[(out, pop)] = worker_idx
         return worker_idx
@@ -317,6 +319,17 @@ extract_from_worker(f::Future, ::Type{P}, ::Type{H}, ::Type{TR}, ::Type{S}) wher
 extract_from_worker(t::Task, ::Type{P}, ::Type{H}, ::Type{TR}, ::Type{S}) where {P,H,TR<:MaybeTrace,S<:Tuple} = fetch(t)::DefaultWorkerOutputType{P,H,TR,S}
 #! format: on
 
+function _spawn_population(f, slot::Int)
+    workers = Threads.nthreads(:default)
+    if workers == 1 || slot > workers
+        return Threads.@spawn f()
+    end
+    task = Task(f)
+    tid = Threads.nthreads(:interactive) + mod(slot, workers)
+    ccall(:jl_set_task_tid, Cint, (Any, Cint), task, tid)
+    return schedule(task)
+end
+
 macro sr_spawner(expr, kws...)
     @assert length(kws) == 2
     @assert all(ex -> ex.head == :(=), kws)
@@ -330,7 +343,7 @@ macro sr_spawner(expr, kws...)
         elseif $(parallelism) == :multiprocessing
             $(Distributed).@spawnat($(worker_idx), $(expr))
         elseif $(parallelism) == :multithreading
-            $(Threads).@spawn($(expr))
+            $(_spawn_population)(() -> $(expr), $(worker_idx))
         else
             error("Invalid parallel type ", string($(parallelism)), ".")
         end

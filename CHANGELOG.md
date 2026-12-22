@@ -2,7 +2,7 @@
 
 ## 0.1.1
 
-Let the search coordinator wait for results when all threaded populations are busy, so both workers can run on two threads.
+Assign distinct population slots to available Julia worker threads and schedule excess slots dynamically. Let the coordinator wait when all populations are busy.
 
 ## 0.1.0
 
