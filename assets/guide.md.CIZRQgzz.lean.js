@@ -1,0 +1,1 @@
+import{_ as e,o as a,c as n,ag as t}from"./chunks/framework.NNMQ2xoA.js";const y=JSON.parse('{"title":"Search controls","description":"","frontmatter":{},"headers":[],"relativePath":"guide.md","filePath":"guide.md"}'),o={name:"guide.md"};function l(r,s,p,i,c,d){return a(),n("div",null,[...s[0]||(s[0]=[t("",20)])])}const u=e(o,[["render",l]]);export{y as __pageData,u as default};
