@@ -1,0 +1,15 @@
+<svg viewBox="0 0 580 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Three members of the Julia quickstart frontier</title>
+  <desc id="desc">Training loss decreases from 1.92027 at size 3 to 0.63319 at size 6 and zero at size 10.</desc>
+  <rect width="580" height="282" fill="#fff8f8" rx="12"/>
+  <g fill="#59404b" font-family="Inter, sans-serif" font-size="14">
+    <text x="61" y="29" font-weight="600">Training loss</text>
+    <path d="M60 50H534 M60 135H534 M60 220H534 M60 50V220" fill="none" stroke="#dac5cb"/>
+    <g text-anchor="end"><text x="49" y="55">2</text><text x="49" y="140">1</text><text x="49" y="225">0</text></g>
+    <path d="M100 220V56.78 M274 220V166.18" stroke="#ce838c" stroke-dasharray="4 4"/>
+    <path d="M100 56.78L274 166.18L506 220" fill="none" stroke="#ae203b" stroke-width="2.3" stroke-dasharray="5 5"/>
+    <g fill="#ae203b" stroke="white" stroke-width="2"><circle cx="100" cy="56.78" r="6"/><circle cx="274" cy="166.18" r="6"/><circle cx="506" cy="220" r="6" fill="#dd812a"/></g>
+    <g fill="#9b1936" font-weight="600"><text x="119" y="60">1.92027</text><text x="288" y="157">0.63319</text><text x="496" y="200">0.0</text></g>
+    <g text-anchor="middle"><text x="100" y="244">3</text><text x="274" y="244">6</text><text x="506" y="244">10</text><text x="292" y="270">Expression complexity</text></g>
+  </g>
+</svg>
