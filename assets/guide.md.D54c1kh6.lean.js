@@ -1,0 +1,1 @@
+import{_ as i,o as a,c as t,aj as e}from"./chunks/framework.Cvdk354j.js";const E=JSON.parse('{"title":"Search controls","description":"","frontmatter":{},"headers":[],"relativePath":"guide.md","filePath":"guide.md"}'),n={name:"guide.md"};function h(l,s,r,p,o,k){return a(),t("div",null,[...s[0]||(s[0]=[e("",20)])])}const g=i(n,[["render",h]]);export{E as __pageData,g as default};

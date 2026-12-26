@@ -1,1 +1,0 @@
-import{_ as t,o as r,c as a,ag as o}from"./chunks/framework.NNMQ2xoA.js";const p=JSON.parse('{"title":"Project","description":"","frontmatter":{},"headers":[],"relativePath":"project.md","filePath":"project.md"}'),i={name:"project.md"};function s(n,e,l,h,c,u){return r(),a("div",null,[...e[0]||(e[0]=[o("",9)])])}const b=t(i,[["render",s]]);export{p as __pageData,b as default};
